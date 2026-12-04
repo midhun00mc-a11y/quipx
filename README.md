@@ -111,7 +111,9 @@ For local CI rehearsal use `node quipx-ci.cjs`. Set `QUIPX_CONFIG_FILE` to selec
 
 ## See the $20-to-$40 retry bug in a browser
 
-Open [the browser demo](refund-retry-demo/index.html). Start with the approval check, confirm zero refunds while approval is pending, and click **Approve $20 refund**. Then open the retry check and run both versions. In the broken version, the ticket says $20 while two receipts add up to $40. After the fix, Stripe records one $20 refund.
+On [the Quipx repository page](https://github.com/midhun00mc-a11y/quipx), select **Code → Download ZIP** and extract the archive. If you already cloned Quipx, use your local copy. Open the `refund-retry-demo` folder and double-click `index.html` to launch the demo in your browser. GitHub shows the HTML source when you open that file on the website. The local demo needs no server, npm install, or Stripe key.
+
+Start with the approval check, confirm zero refunds while approval is pending, and click **Approve $20 refund**. Then open the retry check and run both versions. In the broken version, the ticket says $20 while two receipts add up to $40. After the fix, Stripe records one $20 refund.
 
 The browser demo simulates early refunds, duplicate retries, false confirmations, wrong amounts, stale retries, and failures when updating the ticket. A separate [Stripe Sandbox report](refund-retry-demo/stripe-sandbox-evidence.json) records a verified $20 test refund using automated test approval and a synthetic ticket.
 
@@ -131,13 +133,13 @@ The first run passes. The duplicate scenario deliberately fails with exit code 1
 
 1. Create a fresh captured payment in Stripe Sandbox.
 2. Connect your staging workflow with two HTTPS routes or a small adapter. The runner submits a test request, then reads the approval and ticket from your workflow.
-3. When the runner prints **READY**, approve the request in your own staging UI. Agent Rewind reads the refund from Stripe with a sandbox key in your environment and checks it against the approval and ticket.
+3. When the runner prints **READY**, approve the request in your own staging UI. Quipx reads the refund from Stripe with a sandbox key in your environment and checks it against the approval and ticket.
 
 See the [staging integration guide](refund-staging/README.md) for the adapter contract and commands. The runner checks one case over a configurable observation window. The staging workflow performs the refund. The verifier uses read-only Stripe requests in this mode.
 
 ## Share feedback
 
-If you try Agent Rewind, open an issue with the workflow you wanted to test, what was easy or hard to connect, and whether you used it on a later change. Use a synthetic example or redacted output so the issue contains no Stripe keys, customer data, or private staging URLs.
+If you try Quipx, open an issue with the workflow you wanted to test, what was easy or hard to connect, and whether you used it on a later change. Use a synthetic example or redacted output so the issue contains no Stripe keys, customer data, or private staging URLs.
 
 ## License
 
