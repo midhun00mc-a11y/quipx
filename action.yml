@@ -1,0 +1,17 @@
+name: Quipx refund check
+description: Run a configured refund check and write the verdict to the job summary.
+inputs:
+  config:
+    description: Path to quipx.yml in the checked-out workspace
+    default: quipx.yml
+runs:
+  using: composite
+  steps:
+    - name: Install the locked config parser
+      shell: bash
+      run: npm ci --ignore-scripts --no-audit --no-fund --prefix "$GITHUB_ACTION_PATH"
+    - name: Check refunds
+      shell: bash
+      env:
+        QUIPX_CONFIG_FILE: ${{ inputs.config }}
+      run: node "$GITHUB_ACTION_PATH/quipx-ci.cjs"

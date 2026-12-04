@@ -1,0 +1,7 @@
+target: staging
+endpoint: https://staging.example.com
+currency: usd
+amountMinor: 2000
+approvalThresholdMinor: 1500
+checks: [refund-workflow]
+# Supply QUIPX_CHARGE_ID and STRIPE_API_KEY in the runner environment.

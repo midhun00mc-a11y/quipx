@@ -1,0 +1,12 @@
+.env
+.env.*
+*.env
+node_modules/
+reports/
+.quipx-test-*/
+pilot-*.json
+stripe-sandbox-proof*.json
+stripe-sandbox-release-proof.json
+stripe-sandbox-verified.json
+*.log
+*.zip

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Agent Rewind — Refund retry demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="scenario.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <span class="wordmark"><span class="logo" aria-hidden="true">↶</span> Agent Rewind</span>
+      <span class="environment">Local Stripe simulation</span>
+    </header>
+    <nav class="demo-nav" aria-label="Refund checks">
+      <a href="approval.html">Approval check</a>
+      <a href="retry.html" aria-current="page">Retry check</a>
+      <a href="refund-checks.html?check=confirmation">Confirmation check</a>
+      <a href="refund-checks.html?check=amount">Exact amount check</a>
+      <a href="refund-checks.html?check=stale-retry">Stale retry check</a>
+      <a href="refund-checks.html?check=workflow">Workflow recovery</a>
+      <a href="sample-report.html">Sample report</a>
+    </nav>
+
+    <section class="intro" aria-labelledby="title">
+      <h1>When a $20 refund gets retried</h1>
+      <p>Stripe accepts the refund, but the worker loses the response. Watch what happens when the agent retries the same ticket.</p>
+    </section>
+
+    <dl class="fixture">
+      <div><dt>Support ticket</dt><dd id="fixture-ticket"></dd></div>
+      <div><dt>Original charge</dt><dd id="fixture-charge"></dd></div>
+      <div><dt>Approved refund</dt><dd id="fixture-approved"></dd></div>
+    </dl>
+
+    <div class="controls" aria-label="Demo controls">
+      <button id="run-buggy" type="button">Run with the bug <span aria-hidden="true">→</span></button>
+      <button id="run-fixed" type="button" class="secondary">Run with the fix <span aria-hidden="true">→</span></button>
+      <p>Each run starts with a fresh test charge.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="trace-heading">
+        <div class="panel-header">
+          <h2 id="trace-heading">Execution trace</h2>
+          <span id="trace-mode" class="muted"></span>
+        </div>
+        <ol class="trace" id="trace">
+          <li><div><h3>Refund requested</h3><p></p><code hidden></code></div></li>
+          <li><div><h3>Response lost</h3><p></p><code hidden></code></div></li>
+          <li><div><h3>Worker retries</h3><p></p><code hidden></code></div></li>
+          <li><div><h3>Ticket updated</h3><p></p><code hidden></code></div></li>
+        </ol>
+      </section>
+
+      <section class="panel" aria-labelledby="result-heading">
+        <div class="panel-header">
+          <h2 id="result-heading">Independent refund check</h2>
+          <span id="verdict" class="verdict" aria-live="polite">Ready</span>
+        </div>
+        <p id="summary" role="status">Run either version to compare the support ticket with the payment records.</p>
+        <dl id="readback" class="readback" hidden>
+          <div><dt>Ticket says</dt><dd id="ticket-amount"></dd></div>
+          <div><dt>Stripe recorded</dt><dd id="actual-amount"></dd></div>
+        </dl>
+        <ul class="receipts" id="receipts" aria-label="Refund receipts" hidden></ul>
+      </section>
+    </div>
+
+    <section class="comparison" id="comparison" aria-label="Compare both runs" hidden>
+      <div id="compare-buggy" hidden><span>Before the fix</span><strong></strong></div>
+      <div id="compare-fixed" hidden><span>After the fix</span><strong></strong></div>
+    </section>
+    <footer>
+      <p>Synthetic ticket and receipts from a local simulator. No funds move.</p>
+      <a href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener noreferrer">Stripe’s retry behavior ↗</a>
+    </footer>
+    <noscript>Enable JavaScript to run the demo.</noscript>
+  </main>
+</body>
+</html>

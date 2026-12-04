@@ -1,0 +1,34 @@
+{
+  "name": "quipx",
+  "version": "0.1.0",
+  "description": "Approval, Stripe receipt and ticket checks for refund workflows",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/midhun00mc-a11y/quipx.git"
+  },
+  "bin": {
+    "quipx": "./quipx.cjs"
+  },
+  "files": [
+    "quipx.cjs",
+    "quipx-config.cjs",
+    "quipx-sandbox.cjs",
+    "quipx-ci.cjs",
+    "quipx.test.cjs",
+    "quipx.yml",
+    "action.yml",
+    "examples/",
+    "refund-retry-demo/",
+    "refund-staging/"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test refund-staging/verify.test.cjs refund-retry-demo/checks.test.js quipx.test.cjs"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  }
+}

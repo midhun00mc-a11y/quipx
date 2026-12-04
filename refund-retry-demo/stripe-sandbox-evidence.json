@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "environment": "Stripe Sandbox",
+  "workflow": "Agent Rewind reference workflow with a synthetic support ticket",
+  "approvalActor": "automated",
+  "runId": "6c2ce4d1-ce7a-4578-9cdf-dc39c0925266",
+  "chargeId": "ch_3Ugq2oCpidwRzK2P1dTecemk",
+  "beforeApproval": {
+    "refundCount": 0,
+    "ticketStatus": "awaiting_approval"
+  },
+  "afterApproval": {
+    "refundCount": 1,
+    "refund": {
+      "id": "re_3Ugq2oCpidwRzK2P1mxAL5VX",
+      "amountMinor": 2000,
+      "currency": "USD",
+      "status": "succeeded"
+    },
+    "ticket": {
+      "status": "refunded",
+      "refundId": "re_3Ugq2oCpidwRzK2P1mxAL5VX"
+    }
+  }
+}

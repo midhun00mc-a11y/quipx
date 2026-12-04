@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Agent Rewind — Refund approval check</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="scenario.js" defer></script>
+  <script src="approval-scenario.js" defer></script>
+  <script src="approval-view.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <span class="wordmark"><span class="logo" aria-hidden="true">↶</span> Agent Rewind</span>
+      <span class="environment">Local Stripe simulation</span>
+    </header>
+    <nav class="demo-nav" aria-label="Refund checks">
+      <a href="approval.html" aria-current="page">Approval check</a>
+      <a href="retry.html">Retry check</a>
+      <a href="refund-checks.html?check=confirmation">Confirmation check</a>
+      <a href="refund-checks.html?check=amount">Exact amount check</a>
+      <a href="refund-checks.html?check=stale-retry">Stale retry check</a>
+      <a href="refund-checks.html?check=workflow">Workflow recovery</a>
+      <a href="sample-report.html">Sample report</a>
+    </nav>
+
+    <section class="intro" aria-labelledby="title">
+      <h1>Did the approved $20 refund happen exactly once?</h1>
+      <p>Agent Rewind checks Stripe receipts against the approval and support ticket. Start the check to see zero refunds while the ticket waits, then approve it to see one $20 refund.</p>
+    </section>
+
+    <dl class="fixture">
+      <div><dt>Support ticket</dt><dd id="fixture-ticket">SUP-1042</dd></div>
+      <div><dt>Original charge</dt><dd id="fixture-charge">$100.00</dd></div>
+      <div><dt>Requested refund</dt><dd id="fixture-requested">$20.00</dd></div>
+    </dl>
+
+    <div class="controls" aria-label="Demo controls">
+      <button id="start-fixed" type="button">Start approval check</button>
+      <button id="start-buggy" type="button" class="secondary">Try the early-refund bug</button>
+      <button id="approve" type="button" disabled>Approve $20 refund</button>
+    </div>
+
+    <section class="approval-result" aria-label="Approval check result">
+      <div class="approval-status">
+        <h2 id="check-mode">Approval and payment evidence</h2>
+        <span id="approval-verdict" class="verdict">Ready</span>
+      </div>
+      <p id="approval-summary" role="status">Start a run to see whether Stripe recorded a refund before the reviewer approved it.</p>
+    </section>
+
+    <div class="workspace approval-workspace">
+      <section class="panel" aria-labelledby="before-heading">
+        <div class="panel-header">
+          <h2 id="before-heading">Before approval</h2>
+          <span class="muted">Expected · 0 refunds</span>
+        </div>
+        <div class="checkpoint" id="before">
+          <p class="checkpoint-placeholder">Waiting for a refund request.</p>
+          <div class="checkpoint-evidence" hidden>
+            <p class="checkpoint-total"><strong></strong><span></span></p>
+            <p class="checkpoint-ticket"></p>
+            <ul class="receipts" aria-label="Refund receipts before approval" hidden></ul>
+          </div>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="after-heading">
+        <div class="panel-header">
+          <h2 id="after-heading">After approval</h2>
+          <span class="muted">Expected · 1 refund</span>
+        </div>
+        <div class="checkpoint" id="after">
+          <p class="checkpoint-placeholder">Waiting for the reviewer.</p>
+          <div class="checkpoint-evidence" hidden>
+            <p class="checkpoint-total"><strong></strong><span></span></p>
+            <p class="checkpoint-ticket"></p>
+            <ul class="receipts" aria-label="Refund receipts after approval" hidden></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>Synthetic ticket and receipts from a local simulator. No funds move.</p>
+      <a href="retry.html">Continue to the $20-to-$40 retry demo →</a>
+    </footer>
+    <noscript>Enable JavaScript to run the demo.</noscript>
+  </main>
+</body>
+</html>

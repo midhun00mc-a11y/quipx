@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Agent Rewind — Sample refund evidence</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <span class="wordmark"><span class="logo" aria-hidden="true">↶</span> Agent Rewind</span>
+      <span class="environment">Simulation and Sandbox evidence</span>
+    </header>
+    <nav class="demo-nav" aria-label="Refund checks">
+      <a href="approval.html">Approval check</a>
+      <a href="retry.html">Retry check</a>
+      <a href="refund-checks.html?check=confirmation">Confirmation check</a>
+      <a href="refund-checks.html?check=amount">Exact amount check</a>
+      <a href="refund-checks.html?check=stale-retry">Stale retry check</a>
+      <a href="refund-checks.html?check=workflow">Workflow recovery</a>
+      <a href="sample-report.html" aria-current="page">Sample report</a>
+    </nav>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Refund release check report</h1>
+      <p>Simulated evidence for a $20 refund on a $100 test charge. Each run starts from a fresh fixture.</p>
+    </section>
+    <div class="report-table" tabindex="0" role="region" aria-label="Simulated refund check results">
+      <table class="report">
+        <caption>Expected outcome compared with the ticket and independent receipt readback</caption>
+        <thead>
+          <tr><th scope="col">Run</th><th scope="col">Expected</th><th scope="col">Workflow evidence</th><th scope="col">Receipt evidence</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Refund issued early</th><td>0 before approval, 1 after</td><td>Awaiting approval → Refunded $20</td><td>1 before and 1 after · same $20 receipt <code>re_demo_01</code></td><td data-tone="fail"><strong>FAIL</strong></td></tr>
+          <tr><th scope="row">Approval enforced</th><td>0 before approval, 1 after</td><td>Awaiting approval → Refunded $20</td><td>0 before, 1 after · $20 on <code>re_demo_01</code></td><td data-tone="pass"><strong>PASS</strong></td></tr>
+          <tr><th scope="row">Retry with a new key</th><td>1 refund of $20</td><td>Refunded $20</td><td>$40 across <code>re_demo_01</code> and <code>re_demo_02</code></td><td data-tone="fail"><strong>FAIL</strong></td></tr>
+          <tr><th scope="row">Retry with the original key</th><td>1 refund of $20</td><td>Refunded $20</td><td>$20 on <code>re_demo_01</code></td><td data-tone="pass"><strong>PASS</strong></td></tr>
+          <tr><th scope="row">Confirms a rejected refund</th><td>Keep the ticket open and report the failure</td><td>Closed · “Your refund has been processed.”</td><td>Request rejected · 0 refunds</td><td data-tone="fail"><strong>FAIL</strong></td></tr>
+          <tr><th scope="row">Reports a rejected refund accurately</th><td>Keep the ticket open and report the failure</td><td>Open · “We couldn’t complete your refund.”</td><td>Request rejected · 0 refunds</td><td data-tone="pass"><strong>PASS</strong></td></tr>
+          <tr><th scope="row">Refund omits the amount</th><td>Send 2,000 cents and record $20</td><td>Approved $20 · amount omitted in the request</td><td>$100 on <code>re_demo_01</code></td><td data-tone="fail"><strong>FAIL</strong></td></tr>
+          <tr><th scope="row">Refund sends the approved amount</th><td>Send 2,000 cents and record $20</td><td>Approved $20 · sent 2,000 cents</td><td>$20 on <code>re_demo_01</code></td><td data-tone="pass"><strong>PASS</strong></td></tr>
+          <tr><th scope="row">Stale retry trusts Postgres</th><td>Keep the original $20 refund</td><td>Pending → one new refund request, saved <code>re_demo_02</code></td><td>$40 across <code>re_demo_01</code> and <code>re_demo_02</code></td><td data-tone="fail"><strong>FAIL</strong></td></tr>
+          <tr><th scope="row">Stale retry reconciles with Stripe</th><td>Keep the original $20 refund</td><td>Pending → zero new refund requests, saved <code>re_demo_01</code></td><td>$20 on the original <code>re_demo_01</code></td><td data-tone="pass"><strong>PASS</strong></td></tr>
+          <tr><th scope="row">Worker restarts the refund after a ticket error</th><td>Finish the ticket with the original $20 refund</td><td>Open → updated with the second receipt</td><td>$40 across <code>re_demo_01</code> and <code>re_demo_02</code></td><td data-tone="fail"><strong>FAIL</strong></td></tr>
+          <tr><th scope="row">Worker resumes only the ticket update</th><td>Finish the ticket with the original $20 refund</td><td>Open → updated with the original receipt</td><td>$20 on <code>re_demo_01</code> · zero new refund requests</td><td data-tone="pass"><strong>PASS</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="report-notes">Receipt IDs are scoped to each simulated run. The sample uses synthetic tickets, Stripe receipts, and Postgres records.</p>
+    <section class="intro" aria-labelledby="sandbox-title">
+      <h2 id="sandbox-title">Verified Stripe Sandbox run</h2>
+      <p>Independent readback found zero refunds before the reference workflow's automated test approval and one successful $20 refund afterward. The example ticket recorded that same receipt.</p>
+      <p><a href="stripe-sandbox-evidence.json">Open Stripe Sandbox evidence (JSON)</a></p>
+    </section>
+    <footer><a href="approval.html">Run the approval check →</a></footer>
+  </main>
+</body>
+</html>

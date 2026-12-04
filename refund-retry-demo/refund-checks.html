@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Agent Rewind — Refund evidence checks</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="scenario.js" defer></script>
+  <script src="evidence-scenarios.js" defer></script>
+  <script src="stale-retry-scenario.js" defer></script>
+  <script src="workflow-scenario.js" defer></script>
+  <script src="evidence-view.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <span class="wordmark"><span class="logo" aria-hidden="true">↶</span> Agent Rewind</span>
+      <span class="environment">Local Stripe simulation</span>
+    </header>
+    <nav class="demo-nav" aria-label="Refund checks">
+      <a href="approval.html">Approval check</a>
+      <a href="retry.html">Retry check</a>
+      <a id="confirmation-link" href="refund-checks.html?check=confirmation">Confirmation check</a>
+      <a id="amount-link" href="refund-checks.html?check=amount">Exact amount check</a>
+      <a id="stale-retry-link" href="refund-checks.html?check=stale-retry">Stale retry check</a>
+      <a id="workflow-link" href="refund-checks.html?check=workflow">Workflow recovery</a>
+      <a href="sample-report.html">Sample report</a>
+    </nav>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Refund evidence checks</h1>
+      <p id="intro"></p>
+    </section>
+    <div class="controls evidence-controls">
+      <label for="case">Scenario</label>
+      <select id="case"></select>
+      <button id="run-buggy" type="button">Run with the bug</button>
+      <button id="run-fixed" class="secondary" type="button">Run with the fix</button>
+    </div>
+    <section class="approval-result" aria-label="Check result">
+      <div class="approval-status">
+        <h2 id="run-title">Check result</h2>
+        <span class="verdict" id="verdict">Ready</span>
+      </div>
+      <p id="explanation" role="status">Choose a scenario and run either version.</p>
+    </section>
+    <div class="workspace approval-workspace" id="evidence" hidden>
+      <section class="panel" aria-labelledby="left-heading">
+        <div class="panel-header"><h2 id="left-heading"></h2></div>
+        <dl class="evidence-list" id="left-evidence"></dl>
+      </section>
+      <section class="panel" aria-labelledby="right-heading">
+        <div class="panel-header"><h2 id="right-heading"></h2></div>
+        <dl class="evidence-list" id="right-evidence"></dl>
+      </section>
+    </div>
+    <section class="comparison" id="comparison" aria-label="Compare both runs" hidden>
+      <div id="compare-buggy" hidden><span>With the bug</span><strong></strong></div>
+      <div id="compare-fixed" hidden><span>With the fix</span><strong></strong></div>
+    </section>
+    <footer>
+      <p id="simulation-note">Synthetic tickets and Stripe receipts from a local simulator. No funds move.</p>
+      <a href="sample-report.html">Read the sample report →</a>
+    </footer>
+    <noscript>Enable JavaScript to run the demo.</noscript>
+  </main>
+</body>
+</html>

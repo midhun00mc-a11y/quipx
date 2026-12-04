@@ -1,0 +1,6 @@
+# Bundled reference workflow. Switch to target: staging for your own workflow.
+target: reference
+variant: fixed
+currency: usd
+approvalThresholdMinor: 0
+checks: [approval, retry, amount, confirmation, stale-retry, workflow-recovery]
