@@ -1,5 +1,5 @@
 {
-  "name": "quipx",
+  "name": "quipx-cli",
   "version": "0.1.0",
   "description": "Approval, Stripe receipt and ticket checks for refund workflows",
   "license": "Apache-2.0",

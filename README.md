@@ -4,7 +4,7 @@ Quipx is the Agent Rewind CLI for testing AI support refund workflows before rel
 
 ## Try Quipx in a new project
 
-To install a published version from the npm registry, run `npm install --save-dev quipx` in your project. In PowerShell, use `npm.cmd install --save-dev quipx`. Then run `npx --no -- quipx demo`, `npx --no -- quipx init`, and `npx --no -- quipx check`. In PowerShell, use `npx.cmd`.
+To install a published version from the npm registry, run `npm install --save-dev quipx-cli` in your project. In PowerShell, use `npm.cmd install --save-dev quipx-cli`. Then run `npx --no -- quipx demo`, `npx --no -- quipx init`, and `npx --no -- quipx check`. In PowerShell, use `npx.cmd`.
 
 ### Install from source
 
@@ -16,7 +16,7 @@ Use Node.js 20 or newer with npm. Open a terminal in an empty project folder and
 npm.cmd init -y
 New-Item -ItemType Directory -Force -Path vendor | Out-Null
 npm.cmd pack 'C:\path\to\Quipx source' --pack-destination ./vendor
-npm.cmd install --save-dev ./vendor/quipx-0.1.0.tgz
+npm.cmd install --save-dev ./vendor/quipx-cli-0.1.0.tgz
 npx.cmd --no -- quipx demo
 npx.cmd --no -- quipx init
 npx.cmd --no -- quipx check
@@ -30,7 +30,7 @@ The `.cmd` shims also work when PowerShell execution policy blocks npm's `.ps1` 
 npm init -y
 mkdir -p vendor
 npm pack '/path/to/Quipx source' --pack-destination ./vendor
-npm install --save-dev ./vendor/quipx-0.1.0.tgz
+npm install --save-dev ./vendor/quipx-cli-0.1.0.tgz
 npx --no -- quipx demo
 npx --no -- quipx init
 npx --no -- quipx check
@@ -105,7 +105,7 @@ stripe sandbox create --from-git --non-interactive
 
 The command prints a temporary `rkcs_test_` key and a claim URL. Unclaimed sandboxes expire after seven days. To keep the sandbox and its test data, run `stripe sandbox claim` and complete the claim in the browser. For repeatable refund-writing tests, switch to a sandbox restricted key (`rk_test_`). In the selected sandbox's **API keys**, choose **Create restricted key** and set **Charges and Refunds** to **Write**, leaving the other resources at **None**. For Quipx verification alone, **Read** is sufficient. If your fixture code creates test payments with PaymentIntents, use a separate key with **Payment Intents** set to **Write**. [Stripe CLI sandbox reference](https://docs.stripe.com/cli/sandbox) · [Stripe restricted API keys](https://docs.stripe.com/keys/restricted-api-keys)
 
-Set `STRIPE_API_KEY` in your environment to the `rk_test_`, `rkcs_test_`, or `sk_test_` credential. Quipx also accepts `STRIPE_TEST_SECRET_KEY` when `STRIPE_API_KEY` is unset. To use a local file, add `.env` to your project's `.gitignore`, then create `.env` with an entry named `STRIPE_API_KEY` and set its value locally. With Node.js 20.6 or newer, load the file explicitly using `node --env-file=.env ./node_modules/quipx/quipx.cjs check` from your project, or `node --env-file=.env quipx.cjs check` from the Quipx source folder. The CLI blocks both `sk_live_` and `rk_live_` keys before config loading or network access.
+Set `STRIPE_API_KEY` in your environment to the `rk_test_`, `rkcs_test_`, or `sk_test_` credential. Quipx also accepts `STRIPE_TEST_SECRET_KEY` when `STRIPE_API_KEY` is unset. To use a local file, add `.env` to your project's `.gitignore`, then create `.env` with an entry named `STRIPE_API_KEY` and set its value locally. With Node.js 20.6 or newer, load the file explicitly using `node --env-file=.env ./node_modules/quipx-cli/quipx.cjs check` from your project, or `node --env-file=.env quipx.cjs check` from the Quipx source folder. The CLI blocks both `sk_live_` and `rk_live_` keys before config loading or network access.
 
 ### GitHub Actions
 
