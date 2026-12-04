@@ -8,7 +8,17 @@ npx quipx-cli check
 
 Quipx tests AI support refund workflows before release. It compares approval, Stripe Sandbox receipts, and the support ticket to verify that a workflow refunds the approved amount once. The [live reference repository](https://github.com/midhun00mc-a11y/quipx-demo-agent) runs all six checks against Stripe Sandbox in GitHub Actions.
 
-> PR #1 Actions Summary screenshot placeholder. [View the retry regression PR](https://github.com/midhun00mc-a11y/quipx-demo-agent/pull/1)
+## Stripe Sandbox red-to-green
+
+The Actions summaries below come from the retry regression in [demo PR #1](https://github.com/midhun00mc-a11y/quipx-demo-agent/pull/1).
+
+**Before the fix** · The retry issued two $20 Stripe Sandbox refunds. [Failing Actions run](https://github.com/midhun00mc-a11y/quipx-demo-agent/actions/runs/46705185016)
+
+![Failing Quipx Actions summary showing a duplicate refund and a $40 total](docs/images/stripe-sandbox-red.png)
+
+**After the fix** · The retry issued one $20 refund and all six checks passed. [Passing Actions run](https://github.com/midhun00mc-a11y/quipx-demo-agent/actions/runs/46705461983)
+
+![Passing Quipx Actions summary showing a single $20 refund on retry and six passing checks](docs/images/stripe-sandbox-green.png)
 
 ## Quickstart
 
