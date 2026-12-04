@@ -1,50 +1,28 @@
 # Quipx
 
-Quipx is the Agent Rewind CLI for testing AI support refund workflows before release. It compares approval, Stripe Sandbox receipts, and the support ticket to verify that a workflow refunds the approved amount once.
-
-## Try Quipx in a new project
-
-To install a published version from the npm registry, run `npm install --save-dev quipx-cli` in your project. In PowerShell, use `npm.cmd install --save-dev quipx-cli`. Then run `npx --no -- quipx demo`, `npx --no -- quipx init`, and `npx --no -- quipx check`. In PowerShell, use `npx.cmd`.
-
-### Install from source
-
-Use Node.js 20 or newer with npm. Open a terminal in an empty project folder and replace the example source path with the folder containing this README, `package.json`, and `quipx.cjs`. Skip `npm init -y` if the project already has a `package.json`. These steps use synthetic data and need no Stripe key.
-
-**Windows PowerShell**
-
-```powershell
-npm.cmd init -y
-New-Item -ItemType Directory -Force -Path vendor | Out-Null
-npm.cmd pack 'C:\path\to\Quipx source' --pack-destination ./vendor
-npm.cmd install --save-dev ./vendor/quipx-cli-0.1.0.tgz
-npx.cmd --no -- quipx demo
-npx.cmd --no -- quipx init
-npx.cmd --no -- quipx check
-```
-
-The `.cmd` shims also work when PowerShell execution policy blocks npm's `.ps1` scripts.
-
-**macOS or Linux**
-
 ```sh
-npm init -y
-mkdir -p vendor
-npm pack '/path/to/Quipx source' --pack-destination ./vendor
-npm install --save-dev ./vendor/quipx-cli-0.1.0.tgz
-npx --no -- quipx demo
-npx --no -- quipx init
-npx --no -- quipx check
+npx quipx-cli demo
+npx quipx-cli init
+npx quipx-cli check
 ```
 
-Use the archive filename printed by `npm pack` if it differs from the example. Keep the archive, `package.json`, and `package-lock.json` together so `npm ci` works from a fresh checkout. If npm reports `EACCES` or `EPERM` for its cache, retry with `npm_config_cache` set to a writable directory.
+Quipx tests AI support refund workflows before release. It compares approval, Stripe Sandbox receipts, and the support ticket to verify that a workflow refunds the approved amount once. The [live reference repository](https://github.com/midhun00mc-a11y/quipx-demo-agent) runs all six checks against Stripe Sandbox in GitHub Actions.
 
-`demo` succeeds when it shows the expected buggy retry failure ($40 in two refunds) and the fixed retry pass ($20 in one refund). `init` creates `quipx.yml` in the current directory. If the file exists, `init` preserves it and exits 2. `check` reads `./quipx.yml` by default. The starter config should report six passing checks. Use `--config <path>` to select a different file and `--format json` or `--format markdown` for structured output. The default is text. Add `--help` to a command for its options or run `npx --no -- quipx --version` to see the installed version. The `--` separator passes Quipx flags through npm. In PowerShell, use `npx.cmd`.
+> PR #1 Actions Summary screenshot placeholder. [View the retry regression PR](https://github.com/midhun00mc-a11y/quipx-demo-agent/pull/1)
+
+## Quickstart
+
+Use Node.js 20 or newer. Run the commands above from your project directory or an empty folder. The quickstart uses synthetic data and needs no Stripe key. In Windows PowerShell, use `npx.cmd` in place of `npx`. If npm reports `EACCES` or `EPERM` for its cache, retry with `npm_config_cache` set to a writable directory.
+
+To pin Quipx in an existing npm project, run `npm install --save-dev --save-exact quipx-cli@0.1.0`. In PowerShell, use `npm.cmd`. The installed command is `quipx`.
+
+`demo` succeeds when it shows the expected buggy retry failure ($40 in two refunds) and the fixed retry pass ($20 in one refund). `init` creates `quipx.yml` in the current directory. If the file exists, `init` preserves it and exits 2. `check` reads `./quipx.yml` by default. The starter config should report six passing checks. Use `--config <path>` to select a different file and `--format json` or `--format markdown` for structured output. The default is text. Add `--help` to a command for its options or run `npx -- quipx-cli --version` to see the version. The `--` separator passes Quipx flags through npm.
 
 Use `check` to gate a release. It exits 0 for PASS, 1 for FAIL or a blocked live key, and 2 for INCONCLUSIVE or a setup error. JSON and Markdown reports go to standard output. Argument errors, live-key diagnostics, progress, and reviewer instructions go to standard error.
 
 ### Verify that live keys are rejected
 
-Run this from the project where you installed Quipx. The fake `sk_live_` value should show `Live Stripe keys are blocked` and exit 1. The CLI rejects the prefix before reading the config or contacting Stripe.
+Run this from your project directory. The fake `sk_live_` value should show `Live Stripe keys are blocked` and exit 1. The CLI rejects the prefix before reading the config or contacting Stripe.
 
 **Windows PowerShell**
 
@@ -52,7 +30,7 @@ Run this from the project where you installed Quipx. The fake `sk_live_` value s
 $quipxPreviousKey = $env:STRIPE_API_KEY
 try {
   $env:STRIPE_API_KEY = 'sk_live_test123'
-  npx.cmd --no -- quipx check
+  npx.cmd quipx-cli check
   $LASTEXITCODE
 } finally {
   $env:STRIPE_API_KEY = $quipxPreviousKey
@@ -62,7 +40,7 @@ try {
 **macOS or Linux**
 
 ```sh
-STRIPE_API_KEY=sk_live_test123 npx --no -- quipx check
+STRIPE_API_KEY=sk_live_test123 npx quipx-cli check
 echo "$?"
 ```
 
@@ -111,15 +89,15 @@ Set `STRIPE_API_KEY` in your environment to the `rk_test_`, `rkcs_test_`, or `sk
 
 The [source workflow](.github/workflows/refunds.yml) runs the [local Action](action.yml) on pull requests and manual dispatches. Its default config tests the reference workflow. The Action returns the CLI exit status and writes Markdown to the GitHub job summary on both success and failure. On GitHub plans that support required checks for the repository, select **refund-check** in the target branch rules to block merges. For staging, provide a trusted checkout, its staging config and sandbox credentials. Above-threshold runs need a reviewer.
 
-To use the composite Action before publication, copy the Quipx source folder, including `package-lock.json`, into your repository and use a local action path after checkout:
+After checking out your files and setting up Node.js 20 or newer, add the Quipx Action to your workflow:
 
 ```yaml
-- uses: ./tools/quipx
+- uses: midhun00mc-a11y/quipx@v0.1.0
   with:
-    config: ./my-staging.yml
+    config: ./quipx.yml
 ```
 
-A remote Action reference requires the actual published repository owner, name and tag. For local CI rehearsal use `node quipx-ci.cjs`. Set `QUIPX_CONFIG_FILE` to select the config and `GITHUB_STEP_SUMMARY` to save the Markdown summary to a file.
+For local CI rehearsal use `node quipx-ci.cjs`. Set `QUIPX_CONFIG_FILE` to select the config and `GITHUB_STEP_SUMMARY` to save the Markdown summary to a file.
 
 ## See the $20-to-$40 retry bug in a browser
 
